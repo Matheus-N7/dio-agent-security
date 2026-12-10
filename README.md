@@ -1,4 +1,88 @@
-# 🤖 DIO Agent
+# Desafio Final — Santander: Cibersegurança do Zero à Prática
+
+A ideia deste projeto é transformar um agente de IA em um mentor voltado para cibersegurança. Em vez de criar um agente do zero, utilizamos como base a estrutura já estabelecida do [DIO Agent](https://github.com/digitalinnovationone/dio-agent).
+
+A especialização foi feita por meio da criação de uma nova skill (`vulnerability-analysis`), possibilitando que o DIO Agent atue como um mentor de segurança da informação — ensinando cibersegurança, investigações guiadas e cenários práticos por meio de um processo estruturado: entender o contexto, identificar o risco, explicar a situação e orientar como corrigir e melhorar a segurança.
+
+---
+
+## 1. Ensinando uma Nova Habilidade (`vulnerability-analysis`)
+
+Toda skill deve estar dentro da pasta `skills` do agente, e cada uma representa uma habilidade específica. Na pasta `skills/vulnerability-analysis/`, foram criados:
+- `SKILL.md`: contém o processo e as regras de comportamento da skill.
+- `README.md`: contém a explicação e o fluxo da skill.
+
+> 📎 *Links:* `SKILL.md` | `README.md`
+
+---
+
+## 2. Ensinando Fundamentos de Segurança ao DIO Agent
+
+Para adicionar a base de conhecimento em segurança, foi criado o arquivo `security-basics.md` dentro da pasta `agent/knowledge/`.
+
+Ele funciona como referência para que, sempre que o estudante perguntar sobre conceitos de segurança (vulnerabilidade, ameaça, risco, tríade CID e boas práticas), o agente consulte esse documento e responda de forma consistente.
+
+> 📎 *Link:* `security-basics.md`
+
+---
+
+## 3. Atualizando a Persona do Agente
+
+O DIO Agent atua como mentor de estudos e tecnologia. A atualização preserva sua personalidade original e adiciona o foco em segurança defensiva.
+
+Para isso, foi adicionado o seguinte trecho no arquivo `agent/persona.md`:
+
+> *"Ele também atua como mentor de cibersegurança e AppSec, ensinando boas práticas defensivas e análise de riscos."*
+
+> 📎 *Link:* `persona.md`
+
+---
+
+## 4. Atualizando o Arquivo `AGENTS.md`
+
+Para que o agente saiba quando acionar a nova skill, ela foi registrada na tabela de skills do arquivo `AGENTS.md`:
+
+```markdown
+| Análise de vulnerabilidades | quer analisar vulnerabilidades, CVEs, riscos de segurança ou falhas em código/servidores | `skills/vulnerability-analysis/SKILL.md` |
+```
+
+> 📎 *Link:* `AGENTS.md`
+
+---
+
+## 5. Teste Prático com Código Vulnerável (`app.py`)
+
+O arquivo `app.py` apresenta uma vulnerabilidade crítica que pode ser explorada com **SQL Injection**. O código cria uma função de login que recebe usuário e senha e monta uma consulta no banco de dados usando concatenação direta (`f-string`), decidindo se libera ou não o acesso.
+
+> 📎 *Links:* `app.py` | `test_loginSQL`
+
+### Revisão de código com o agente
+
+**Prompt enviado ao agente:**
+> *"Atue como um Especialista em AppSec. Leia o arquivo `app.py` nesta pasta. Identifique se existe alguma vulnerabilidade crítica, explique como um atacante poderia explorá-la. Cite a técnica correspondente no MITRE ATT&CK e reescreva o código corrigindo a falha de forma segura."*
+
+> 📎 *Respostas do agente:* `resposta1` | `resposta2` | `resposta3` | `resposta4`
+
+### Verificação após a correção do código
+
+**Prompt enviado ao agente:**
+> *"O arquivo `app.py` foi atualizado. Faça uma nova varredura e me confirme se a vulnerabilidade de SQL Injection foi mitigada."*
+
+> 📎 *Evidências:* `Resposta 5` | `appcorrigido.py` | `CloginSQL`
+
+---
+
+## Conclusão e Agradecimentos
+
+Com a utilização das skills, não estamos usando o agente apenas como um explicador, mas como uma ferramenta de revisão de segurança.
+
+Neste cenário, o agente recebeu um código vulnerável e conduziu o estudante pelo mesmo raciocínio que um profissional de segurança utiliza: identificar a vulnerabilidade, entender o motivo dela, aplicar uma correção segura e validar o resultado.
+
+**Agradecimentos:** À **DIO** e ao **Santander** pela oportunidade de aprender sobre cibersegurança na prática! 🚀🛡️
+
+---
+
+## 🤖 DIO Agent
 
 > Seu mentor com Inteligência Artificial para aprender mais e melhor na [DIO](https://dio.me).
 

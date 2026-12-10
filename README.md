@@ -12,7 +12,7 @@ Toda skill deve estar dentro da pasta `skills` do agente, e cada uma representa 
 - `SKILL.md`: contém o processo e as regras de comportamento da skill.
 - `README.md`: contém a explicação e o fluxo da skill.
 
-> 📎 *Links:* `SKILL.md` | `README.md`
+> 📎 *Links:* [SKILL.md](skills/vulnerability-analysis/SKILL.md) | [README.md](skills/vulnerability-analysis/README.md)
 
 ---
 
@@ -22,7 +22,7 @@ Para adicionar a base de conhecimento em segurança, foi criado o arquivo `secur
 
 Ele funciona como referência para que, sempre que o estudante perguntar sobre conceitos de segurança (vulnerabilidade, ameaça, risco, tríade CID e boas práticas), o agente consulte esse documento e responda de forma consistente.
 
-> 📎 *Link:* `security-basics.md`
+> 📎 *Link:* [security-basics.md](agent/knowledge/security-basics.md)
 
 ---
 
@@ -34,7 +34,7 @@ Para isso, foi adicionado o seguinte trecho no arquivo `agent/persona.md`:
 
 > *"Ele também atua como mentor de cibersegurança e AppSec, ensinando boas práticas defensivas e análise de riscos."*
 
-> 📎 *Link:* `persona.md`
+> 📎 *Link:* [persona.md](agent/persona.md)
 
 ---
 
@@ -46,7 +46,7 @@ Para que o agente saiba quando acionar a nova skill, ela foi registrada na tabel
 | Análise de vulnerabilidades | quer analisar vulnerabilidades, CVEs, riscos de segurança ou falhas em código/servidores | `skills/vulnerability-analysis/SKILL.md` |
 ```
 
-> 📎 *Link:* `AGENTS.md`
+> 📎 *Link:* [AGENTS.md](AGENTS.md)
 
 ---
 
@@ -54,21 +54,21 @@ Para que o agente saiba quando acionar a nova skill, ela foi registrada na tabel
 
 O arquivo `app.py` apresenta uma vulnerabilidade crítica que pode ser explorada com **SQL Injection**. O código cria uma função de login que recebe usuário e senha e monta uma consulta no banco de dados usando concatenação direta (`f-string`), decidindo se libera ou não o acesso.
 
-> 📎 *Links:* `app.py` | `test_loginSQL`
+> 📎 *Links:* [app.py](evidencias/app.py) | [test_loginSQL](evidencias/test_loginSQL.png)
 
 ### Revisão de código com o agente
 
 **Prompt enviado ao agente:**
 > *"Atue como um Especialista em AppSec. Leia o arquivo `app.py` nesta pasta. Identifique se existe alguma vulnerabilidade crítica, explique como um atacante poderia explorá-la. Cite a técnica correspondente no MITRE ATT&CK e reescreva o código corrigindo a falha de forma segura."*
 
-> 📎 *Respostas do agente:* `resposta1` | `resposta2` | `resposta3` | `resposta4`
+> 📎 *Respostas do agente:* [resposta1](evidencias/resposta1.png) | [resposta2](evidencias/resposta2.png) | [resposta3](evidencias/resposta3.png) | [resposta4](evidencias/resposta4.png)
 
 ### Verificação após a correção do código
 
 **Prompt enviado ao agente:**
 > *"O arquivo `app.py` foi atualizado. Faça uma nova varredura e me confirme se a vulnerabilidade de SQL Injection foi mitigada."*
 
-> 📎 *Evidências:* `Resposta 5` | `appcorrigido.py` | `CloginSQL`
+> 📎 *Evidências:* [Resposta 5](evidencias/resposta5.png) | [appcorrigido.py](evidencias/appcorrigido.py) | [CloginSQL](evidencias/CloginSQL.png)
 
 ---
 
@@ -106,7 +106,7 @@ Esses e outros termos estão no [Glossário](docs/glossary.md).
 
 ### 1️⃣ Instale um harness
 
-Recomendamos o **Google Antigravity**, que tem limites de uso generosos para quem está começando. Mas qualquer harness da lista funciona: escolha um e siga a instalação da documentação oficial dele.
+O Harness utilizado nesse projeto foi o **Google Antigravity**, que tem limites de uso generosos para quem está começando. Mas qualquer harness da lista funciona: escolha um e siga a instalação da documentação oficial dele.
 
 | Harness | Documentação oficial |
 |---------|----------------------|
@@ -120,7 +120,7 @@ Recomendamos o **Google Antigravity**, que tem limites de uso generosos para que
 
 Baixe este repositório do jeito mais simples para você:
 
-- **Com Git:** no terminal, rode `git clone https://github.com/digitalinnovationone/dio-agent.git`
+- **Com Git:** no terminal, rode `git clone https://github.com/Matheus-N7/dio-agent-security.git`
 - **Sem Git:** no topo desta página, clique no botão verde **Code**, depois em **Download ZIP**, e extraia a pasta.
 
 Depois, abra no harness a pasta do projeto, a que tem o arquivo `AGENTS.md` (pelo Git, ela se chama `dio-agent`; pelo .zip, `dio-agent-main`). O harness lê esse arquivo sozinho, e o agente já sabe quem é: o seu mentor de estudos da DIO.
@@ -141,6 +141,7 @@ Fale naturalmente, com as suas palavras. Nas primeiras vezes, vale usar um dos [
 | [Pesquisa na web](skills/web-search/SKILL.md) | Responde dúvidas atuais (versões, lançamentos, mercado) com fontes citadas | "Qual a versão estável do Node hoje?" |
 | [Revisão de portfólio](skills/portfolio-review/SKILL.md) | Dá feedback sobre o seu portfólio e GitHub antes de buscar vagas | "O que falta no meu GitHub para uma vaga júnior?" |
 | [Caminho AI Builder](skills/ai-builder-path/SKILL.md) | Ajuda você a escolher o próximo passo na Carreira AI Builder | "Qual Formação AI Builder combina comigo?" |
+| [Análise de vulnerabilidades](skills/vulnerability-analysis/SKILL.md) | Ensina estudantes a analisar vulnerabilidades de forma defensiva, didática e profissional. | " Esse código possui alguma vulnerabilidade?" |
 
 A pesquisa na web usa a busca do seu harness. Se ele não tiver busca própria, veja [como conectar o You.com](docs/youcom-mcp.md), que tem uma opção gratuita.
 
